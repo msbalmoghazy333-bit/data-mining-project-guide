@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>دليل مذاكرة ومناقشة مشروع Data Mining - توقع فئات أسعار العقارات</title>
+<title>دليل مذاكرة ومناقشة مشروع Data Mining - توقع فئات أسعار السيارات المستعملة</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap');
 
@@ -525,12 +525,12 @@
 
 <header>
   <h1>دليل مذاكرة ومناقشة مشروع Data Mining</h1>
-  <p>توقع الفئة السعرية للعقارات (Low / Medium / High) باستخدام خوارزمية Random Forest على بيانات house.csv</p>
+  <p>توقع الفئة السعرية للسيارات المستعملة (Low / Medium / High) باستخدام خوارزمية Random Forest على بيانات used_cars.csv</p>
   <div class="badge-group">
-    <span class="badge">Dataset: house.csv (13,320 صف)</span>
+    <span class="badge">Dataset: used_cars.csv (4,009 صف)</span>
     <span class="badge">Task: Multi-Class Classification</span>
     <span class="badge">Algorithm: Random Forest</span>
-    <span class="badge">Test Accuracy: 68.29%</span>
+    <span class="badge">Test Accuracy: 77.81%</span>
   </div>
 </header>
 
@@ -550,22 +550,22 @@
     <div class="overview-grid">
       <div class="info-card">
         <h3>🎯 المشروع عايز إيه في المجمل؟</h3>
-        <p>معانا ملف بيانات عقارات (<span class="term">house.csv</span>) فيه 13,320 شقة/فيلا و9 أعمدة. بدل ما نتنبأ بسعر العقار كرقم دقيق (<span class="term">Regression</span>)، المطلوب نصنّف العقار لواحدة من 3 فئات سعرية: <strong>رخيص (Low)</strong>، <strong>متوسط (Medium)</strong>، أو <strong>غالي (High)</strong> بناءً على المساحة، عدد الغرف، الحمامات، البلكونات، والموقع (<span class="term">Classification</span>).</p>
+        <p>معانا ملف بيانات سيارات مستعملة (<span class="term">used_cars.csv</span>) فيه 4,009 عربية و12 عمود. بدل ما نتنبأ بسعر العربية كرقم دقيق (<span class="term">Regression</span>)، المطلوب نصنّف العربية لواحدة من 3 فئات سعرية: <strong>اقتصادية (Low)</strong>، <strong>متوسطة (Medium)</strong>، أو <strong>فارهة/غالية (High)</strong> بناءً على الماركة، سنة الصنع، المسافة المقطوعة، سعة المحرك، نوع الوقود، الفتيس، وتاريخ الحوادث (<span class="term">Classification</span>).</p>
       </div>
       <div class="info-card">
         <h3>⚙️ ليه بنعمل الخطوات دي بالترتيب؟</h3>
-        <p>الداتا الحقيقية دايمًا بتيجي "مش نضيفة" (فيها خانات فاضية، نصوص جوا أرقام، وأرقام غير منطقية زي 40 حمام!). لو دخلناها للموديل على طول هيتعلم غلط. عشان كده بنمشي في خطوات ثابتة اسمها <span class="term">Data Mining Pipeline</span>.</p>
+        <p>الداتا الحقيقية دايمًا بتيجي "مش نضيفة" (فيها خانات فاضية، رموز زي <span class="term">$</span> و <span class="term">mi.</span> جوا الأرقام، وأسعار سيارات نادرة شاذة جدًا). لو دخلناها للموديل على طول مش هيفهمها أو هيتعلم غلط. عشان كده بنمشي في خطوات ثابتة اسمها <span class="term">Data Mining Pipeline</span>.</p>
       </div>
     </div>
 
     <div class="pipeline-steps">
       <div class="step-pill">1. Read & Explore<span>قراءة الملف وفهم شكل الأعمدة والنواقص</span></div>
-      <div class="step-pill">2. Missing Values<span>حذف الأعمدة الفاضية وتعويض النواقص</span></div>
-      <div class="step-pill">3. Data Transformation<span>تحويل النصوص لأرقام (المساحة والغرف)</span></div>
-      <div class="step-pill">4. Noise & Outliers<span>تنظيف القيم المستحيلة والشاذة بـ IQR</span></div>
-      <div class="step-pill">5. Feature Engineering<span>تجهيز الموقع وتقسيم السعر لـ 3 فئات</span></div>
+      <div class="step-pill">2. Missing Values<span>حذف الأعمدة الفاضية وتعويض النواقص بالـ Mode</span></div>
+      <div class="step-pill">3. Data Transformation<span>تحويل المسافة والسعر والمحرك لأرقام</span></div>
+      <div class="step-pill">4. Noise & Outliers<span>تنظيف السيارات القديمة جدًا والأسعار الشاذة بـ IQR</span></div>
+      <div class="step-pill">5. Feature Engineering<span>تجهيز الماركات وتقسيم السعر لـ 3 فئات</span></div>
       <div class="step-pill">6. Visualization<span>رسم العلاقات للتأكد من نظافة الداتا</span></div>
-      <div class="step-pill">7. Modeling & Evaluation<span>تدريب Random Forest وقياس الدقة</span></div>
+      <div class="step-pill">7. Modeling & Evaluation<span>تدريب Random Forest وقياس الدقة (77.81%)</span></div>
     </div>
 
     <div class="note-footer">
@@ -594,21 +594,21 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-data = pd.read_csv("house.csv")
+data = pd.read_csv("used_cars.csv")
 data.head()</pre>
       <div class="explanation-panel">
         <div class="exp-text">
-          هنا بنجهز الأدوات اللي هنشتغل بيها وبنفتح ملف الداتا:
+          هنا بنجهز الأدوات اللي هنشتغل بيها وبنفتح ملف داتا السيارات:
           <ul>
             <li><span class="term">pandas (pd)</span>: المكتبة الأساسية للتعامل مع الجداول (<span class="term">DataFrame</span>).</li>
             <li><span class="term">numpy (np)</span>: للحسابات الرياضية والتعامل مع القيم الفارغة (<span class="term">NaN</span>).</li>
             <li><span class="term">matplotlib & seaborn</span>: مكتبات الرسم البياني (<span class="term">Data Visualization</span>).</li>
-            <li><span class="term">pd.read_csv("house.csv")</span>: بتقرأ الملف وتحطه في جدول اسمه <span class="term">data</span>، و<span class="term">data.head()</span> بتعرض أول 5 صفوف عشان ناخد فكرة سريعة عن شكل الأعمدة.</li>
+            <li><span class="term">pd.read_csv("used_cars.csv")</span>: بتقرأ الملف وتحطه في جدول اسمه <span class="term">data</span>، و<span class="term">data.head()</span> بتعرض أول 5 صفوف عشان نشوف شكل الأعمدة والقيم.</li>
           </ul>
         </div>
         <div class="sec-ref">
           <span>📚 <strong>لو مش فاهم الجزئية دي أوي ارجع للسيكشن:</strong> Section 5 (المكتبات والـ DataFrame)</span>
-          <a href="sec5.pdf" target="_blank">فتح sec 5 Data mining.pdf</a>
+          <a href="sec5.pdf" target="_blank">فتح sec5.pdf</a>
         </div>
       </div>
     </div>
@@ -623,14 +623,14 @@ data.head()</pre>
         <button class="arrow-btn">الشرح <span class="arrow-icon">▼</span></button>
       </div>
       <pre class="code-block">print("Rows and columns:", data.shape)</pre>
-      <div class="output-box"><span class="output-label">Output:</span>Rows and columns: (13320, 9)</div>
+      <div class="output-box"><span class="output-label">Output:</span>Rows and columns: (4009, 12)</div>
       <div class="explanation-panel">
         <div class="exp-text">
-          خاصية <span class="term">.shape</span> بترجع لنا حجم الداتا الأصلي قبل أي تعديل: عندنا <strong>13,320 صف (عقار)</strong> و<strong>9 أعمدة (خصائص/Features)</strong>. الرقم ده مهم نحفظه عشان نقارنه بعد التنظيف ونعرف شيلنا كام صف بايظ.
+          خاصية <span class="term">.shape</span> بترجع لنا حجم الداتا الأصلي قبل أي تعديل: عندنا <strong>4,009 صف (سيارة)</strong> و<strong>12 عمود (خاصية/Feature)</strong>. الرقم ده مهم نحفظه عشان نقارنه بعد التنظيف ونعرف شيلنا كام صف بايظ أو شاذ.
         </div>
         <div class="sec-ref">
-          <span>📚 <strong>لو مش فاهم الجزئية دي أوي ارجع للسيكشن:</strong> Section 5 (صفحة 15) & Section 6</span>
-          <a href="sec6.html" target="_blank">فتح Sec 6 Missing_Values.ipynb</a>
+          <span>📚 <strong>لو مش فاهم الجزئية دي أوي ارجع للسيكشن:</strong> Section 5 & Section 6</span>
+          <a href="sec6.ipynb" target="_blank">فتح sec6.ipynb</a>
         </div>
       </div>
     </div>
@@ -645,14 +645,14 @@ data.head()</pre>
         <button class="arrow-btn">الشرح <span class="arrow-icon">▼</span></button>
       </div>
       <pre class="code-block">print(data.isnull().sum())</pre>
-      <div class="output-box"><span class="output-label">Output:</span>area_type: 0 | availability: 0 | location: 1 | size: 16 | society: 5502 | total_sqft: 0 | bath: 73 | balcony: 609 | price: 0</div>
+      <div class="output-box"><span class="output-label">Output:</span>fuel_type: 170 | accident: 113 | clean_title: 596 | باقي الأعمدة: 0</div>
       <div class="explanation-panel">
         <div class="exp-text">
-          دالة <span class="term">isnull()</span> بتدور على الخانات الفاضية (<span class="term">Null / NaN</span>)، و<span class="term">.sum()</span> بتجمع عددهم في كل عمود. النتيجة بتكشف لنا كارثة في عمود <span class="term">society</span> (اسم الكمبوند) إن فيه <strong>5,502 خانة فاضية</strong> (أكتر من 40% من الداتا!)، و<span class="term">balcony</span> ناقص فيها 609، بينما <span class="term">location, size, bath</span> نواقصهم قليلة جدًا.
+          دالة <span class="term">isnull()</span> بتدور على الخانات الفاضية (<span class="term">Null / NaN</span>)، و<span class="term">.sum()</span> بتجمع عددهم في كل عمود. النتيجة بتورينا إن النواقص محصورة في 3 أعمدة بس: <span class="term">clean_title</span> ناقص فيها <strong>596 قيمة</strong>، <span class="term">fuel_type</span> ناقص فيها <strong>170 قيمة</strong>، و<span class="term">accident</span> ناقص فيها <strong>113 قيمة</strong>.
         </div>
         <div class="sec-ref">
-          <span>📚 <strong>لو مش فاهم الجزئية دي أوي ارجع للسيكشن:</strong> Section 6 (Missing Values - Cell 8)</span>
-          <a href="sec6.html" target="_blank">فتح Sec 6 Missing_Values.ipynb</a>
+          <span>📚 <strong>لو مش فاهم الجزئية دي أوي ارجع للسيكشن:</strong> Section 6 (Missing Values)</span>
+          <a href="sec6.ipynb" target="_blank">فتح sec6.ipynb</a>
         </div>
       </div>
     </div>
@@ -667,15 +667,19 @@ data.head()</pre>
         <button class="arrow-btn">الشرح <span class="arrow-icon">▼</span></button>
       </div>
       <pre class="code-block">data.describe()</pre>
-      <div class="output-box"><span class="output-label">Output Highlights:</span>bath max = 40.0 | price min = 8.0, 50% (median) = 72.0, max = 3600.0</div>
+      <div class="output-box"><span class="output-label">Output Highlights:</span>model_year: count=4009, mean=2015.5, min=1974, median=2017, max=2024</div>
       <div class="explanation-panel">
         <div class="exp-text">
-          دالة <span class="term">describe()</span> بتطلع ملخص إحصائي (<span class="term">Summary Statistics</span>) للأعمدة الرقمية بس (<span class="term">bath, balcony, price</span>): المتوسط (<span class="term">mean</span>)، الانحراف المعياري (<span class="term">std</span>)، أقل قيمة (<span class="term">min</span>)، الربعيات (<span class="term">25%, 50%, 75%</span>)، وأكبر قيمة (<span class="term">max</span>).<br>
-          <strong>ملاحظة ذكية للدكتور:</strong> من هنا اكتشفنا إن عمود <span class="term">total_sqft</span> مظهرش في الجدول رغم إنه مساحة! ده معناه إن بايثون قارياه كنص (<span class="term">object/string</span>) مش رقم، وكمان لاحظنا إن أكبر عدد حمامات <span class="term">max = 40</span> وده رقم مش طبيعي (<span class="term">Noise</span>).
+          دالة <span class="term">describe()</span> بتطلع ملخص إحصائي (<span class="term">Summary Statistics</span>) للأعمدة الرقمية بس!<br>
+          <strong>ملاحظة ذكية للدكتور:</strong> من هنا اكتشفنا حاجتين مهمين جدًا:
+          <ul>
+            <li>عمود <span class="term">model_year</span> هو العمود الوحيد اللي ظهر في الجدول رغم إن عندنا <span class="term">milage</span> (المسافة) و<span class="term">price</span> (السعر)! ده معناه إن بايثون قارياهم كنصوص (<span class="term">object/string</span>) بسبب وجود علامة <span class="term">$</span> وكلمة <span class="term">mi.</span></li>
+            <li>أقدم عربية في الداتا موديل <span class="term">min = 1974</span> (سيارات كلاسيكية قديمة جدًا تعتبر <span class="term">Noise</span> بالنسبة لسوق السيارات الحديثة).</li>
+          </ul>
         </div>
         <div class="sec-ref">
-          <span>📚 <strong>لو مش فاهم الجزئية دي أوي ارجع للسيكشن:</strong> Section 6 (Cell 5) & Section 7 (صفحة 1)</span>
-          <a href="sec7.pdf" target="_blank">فتح Section_7_DM.pdf</a>
+          <span>📚 <strong>لو مش فاهم الجزئية دي أوي ارجع للسيكشن:</strong> Section 6 & Section 7</span>
+          <a href="sec7.pdf" target="_blank">فتح sec7.pdf</a>
         </div>
       </div>
     </div>
@@ -688,34 +692,32 @@ data.head()</pre>
       <div class="cell-header" onclick="toggleCell(this)">
         <div class="cell-title-wrap">
           <span class="cell-num">Cell 5</span>
-          <span class="cell-title">3.1 حذف الأعمدة غير المفيدة ومعالجة القيم الناقصة</span>
+          <span class="cell-title">2.1 حذف الأعمدة غير المفيدة ومعالجة القيم الناقصة</span>
         </div>
         <button class="arrow-btn">الشرح <span class="arrow-icon">▼</span></button>
       </div>
       <pre class="code-block">df = data.copy()
 
-df = df.drop(columns=["society", "availability"])
+df = df.drop(columns=["clean_title", "model", "ext_col", "int_col"])
 
-df = df.dropna(subset=["location", "size", "bath"])
-
-df["balcony"] = df["balcony"].fillna(df["balcony"].median())
+df["fuel_type"] = df["fuel_type"].fillna(df["fuel_type"].mode()[0])
+df["accident"] = df["accident"].fillna(df["accident"].mode()[0])
 
 print("Rows left:", len(df))
 print("Missing values left:", df.isnull().sum().sum())</pre>
-      <div class="output-box"><span class="output-label">Output:</span>Rows left: 13246 | Missing values left: 0</div>
+      <div class="output-box"><span class="output-label">Output:</span>Rows left: 4009 | Missing values left: 0</div>
       <div class="explanation-panel">
         <div class="exp-text">
-          هنا عملنا 4 قرارات تنظيف (<span class="term">Data Cleaning & Imputation</span>) مدروسة:
+          هنا عملنا 4 خطوات تنظيف (<span class="term">Data Cleaning & Imputation</span>) مدروسة:
           <ul>
-            <li><span class="term">data.copy()</span>: خدنا نسخة في متغير جديد اسمه <span class="term">df</span> عشان نحافظ على الداتا الأصلية سليمة لو احتجناها.</li>
-            <li><span class="term">drop(columns=["society", "availability"])</span>: حذفنا <span class="term">society</span> لأن أكتر من 40% منه فاضي، وحذفنا <span class="term">availability</span> (ميعاد التسليم) لأنه مش بيأثر في تحديد فئة السعر هنا.</li>
-            <li><span class="term">dropna(subset=...)</span>: الصفوف اللي ناقص فيها <span class="term">location</span> أو <span class="term">size</span> أو <span class="term">bath</span> عددهم قليل جدًا (حوالي 74 صف من 13 ألف)، فحذفناهم (<span class="term">Listwise Deletion</span>) أضمن من إننا نخمّنهم.</li>
-            <li><span class="term">fillna(df["balcony"].median())</span>: عمود البلكونات ناقص فيه 609 قيمة، فعوضناهم بالوسيط (<span class="term">Median Imputation</span>) لأن البلكونات أرقام صحيحة والوسيط مش بيتأثر بالقيم المتطرفة زي المتوسط (<span class="term">Mean</span>).</li>
+            <li><span class="term">data.copy()</span>: خدنا نسخة في متغير جديد اسمه <span class="term">df</span> عشان نحافظ على الداتا الأصلية سليمة.</li>
+            <li><span class="term">drop(columns=...)</span>: حذفنا <span class="term">clean_title</span> لأن فيه 596 قيمة ناقصة وكل القيم الموجودة فيه كلمة واحدة بس (<span class="term">"Yes"</span>) فمش بيميز بين السيارات. وكمان حذفنا <span class="term">model</span> (فيه 1,898 موديل مختلف) و<span class="term">ext_col, int_col</span> (الألوان الخارجية والداخلية فيها مئات الدرجات اللونية) لأنهم بيعملوا <span class="term">High Cardinality</span> وبيشتتوا الموديل.</li>
+            <li><span class="term">fillna(...mode()[0])</span>: عمود نوع الوقود <span class="term">fuel_type</span> وعمود الحوادث <span class="term">accident</span> دول أعمدة نصية فئوية (<span class="term">Categorical</span>)، فمينفعش نحسب لهم متوسط! فعوضنا النواقص بالقيمة الأكثر تكرارًا (<span class="term">Mode Imputation</span>) اللي هي <span class="term">"Gasoline"</span> للوقود و<span class="term">"None reported"</span> للحوادث.</li>
           </ul>
         </div>
         <div class="sec-ref">
-          <span>📚 <strong>لو مش فاهم الجزئية دي أوي ارجع للسيكشن:</strong> Section 6 (طرق fillna و dropna)</span>
-          <a href="sec6.html" target="_blank">فتح Sec 6 Missing_Values.ipynb</a>
+          <span>📚 <strong>لو مش فاهم الجزئية دي أوي ارجع للسيكشن:</strong> Section 6 (طرق fillna و mode و drop)</span>
+          <a href="sec6.ipynb" target="_blank">فتح sec6.ipynb</a>
         </div>
       </div>
     </div>
@@ -725,40 +727,39 @@ print("Missing values left:", df.isnull().sum().sum())</pre>
       <div class="cell-header" onclick="toggleCell(this)">
         <div class="cell-title-wrap">
           <span class="cell-num">Cell 6</span>
-          <span class="cell-title">3.2 تحويل الأعمدة النصية إلى أرقام (size و total_sqft)</span>
+          <span class="cell-title">2.2 تحويل الأعمدة النصية إلى أرقام وتبسيط الفتيس</span>
         </div>
         <button class="arrow-btn">الشرح <span class="arrow-icon">▼</span></button>
       </div>
-      <pre class="code-block">df["bhk"] = df["size"].str.extract(r"(\d+)").astype(int)
+      <pre class="code-block">df["milage"] = df["milage"].str.replace(" mi.", "", regex=False).str.replace(",", "", regex=False).astype(float)
 
-def convert_sqft(x):
-    try:
-        return float(x)
-    except:
-        parts = str(x).split("-")
-        if len(parts) == 2:
-            try:
-                return (float(parts[0]) + float(parts[1])) / 2
-            except:
-                return np.nan
-        return np.nan
+df["price"] = df["price"].str.replace("$", "", regex=False).str.replace(",", "", regex=False).astype(float)
 
-df["total_sqft"] = df["total_sqft"].apply(convert_sqft)
+df["engine_L"] = df["engine"].str.extract(r"(\d+\.\d+)\s*(?:L|Liter)").astype(float)
+df["engine_L"] = df["engine_L"].fillna(df["engine_L"].median())
 
-df = df.dropna(subset=["total_sqft"])
+def clean_trans(x):
+    x = str(x).lower()
+    if "m/t" in x or "manual" in x:
+        return "Manual"
+    return "Automatic"
 
-df[["size", "bhk", "total_sqft"]].head()</pre>
+df["transmission"] = df["transmission"].apply(clean_trans)
+
+df[["milage", "price", "engine_L", "transmission"]].head()</pre>
       <div class="explanation-panel">
         <div class="exp-text">
-          الموديل مش بيفهم غير أرقام، وهنا كان عندنا عمودين مكتوبين كنصوص (<span class="term">Strings</span>) لازم نحولهم (<span class="term">Data Transformation</span>):
+          الموديل الرياضي مش بيفهم رموز العملات أو الوحدات، فحولنا النصوص لأرقام (<span class="term">Data Transformation</span>):
           <ul>
-            <li><strong>عمود <span class="term">size</span>:</strong> مكتوب فيه <span class="term">"2 BHK"</span> أو <span class="term">"4 Bedroom"</span>. استخدمنا تعبير نمطي (<span class="term">Regex: \d+</span>) يسحب الرقم بس ويحوله لعدد صحيح (<span class="term">int</span>) في عمود جديد اسمه <span class="term">bhk</span> (يعني Bedroom, Hall, Kitchen).</li>
-            <li><strong>عمود <span class="term">total_sqft</span>:</strong> ساعات بيكون رقم عادي زي <span class="term">"1056"</span>، وساعات بيكون مدى (<span class="term">Range</span>) زي <span class="term">"2100 - 2850"</span>، وساعات فيه وحدات غريبة زي <span class="term">"34.46Sq. Meter"</span>. عملنا دالة (<span class="term">Function</span>) بتحول الرقم العادي لـ <span class="term">float</span>، ولو لقت شرطة <span class="term">"-"</span> بتاخد متوسط الرقمين، ولو نص غريب بترجعه <span class="term">NaN</span> وبعدين بنحذف الصفوف القليلة دي بـ <span class="term">dropna</span>.</li>
+            <li><strong>عمود <span class="term">milage</span>:</strong> كان مكتوب <span class="term">"51,000 mi."</span>. مسحنا كلمة <span class="term">" mi."</span> والفاصلة <span class="term">","</span> وحولناه لرقم عشري (<span class="term">float</span>).</li>
+            <li><strong>عمود <span class="term">price</span>:</strong> كان مكتوب <span class="term">"$10,300"</span>. مسحنا علامة <span class="term">"$"</span> والفاصلة <span class="term">","</span> وحولناه لرقم (<span class="term">float</span>).</li>
+            <li><strong>عمود <span class="term">engine</span>:</strong> كان نص طويل زي <span class="term">"300.0HP 3.7L V6 Cylinder..."</span>. سحبنا منه سعة المحرك باللتر (زي <span class="term">3.7</span>) باستخدام تعبير نمطي (<span class="term">Regex</span>) في عمود جديد اسمه <span class="term">engine_L</span>، ولو عربية كهرباء ملهاش سعة باللتر عوضناها بالوسيط (<span class="term">Median</span>).</li>
+            <li><strong>تبسيط <span class="term">transmission</span>:</strong> كان فيه 62 وصف مختلف للفتيس (6-Speed A/T, 8-Speed Automatic...)، فكتبنا دالة (<span class="term">Function</span>) بتجمعهم لنوعين أساسيين بس: <span class="term">Manual</span> أو <span class="term">Automatic</span>.</li>
           </ul>
         </div>
         <div class="sec-ref">
           <span>📚 <strong>لو مش فاهم الجزئية دي أوي ارجع للسيكشن:</strong> Section 3 (if/else) & Section 4 (Functions def)</span>
-          <a href="sec4.pptx" target="_blank">فتح sec 4 data mining.pptx</a>
+          <a href="sec4.pptx" target="_blank">فتح sec4.pptx</a>
         </div>
       </div>
     </div>
@@ -768,15 +769,14 @@ df[["size", "bhk", "total_sqft"]].head()</pre>
       <div class="cell-header" onclick="toggleCell(this)">
         <div class="cell-title-wrap">
           <span class="cell-num">Cell 7</span>
-          <span class="cell-title">3.3 تنظيف الضوضاء والقيم الشاذة (Noise & Outlier Handling)</span>
+          <span class="cell-title">2.3 تنظيف الضوضاء والقيم الشاذة (Noise & Outlier Handling)</span>
         </div>
         <button class="arrow-btn">الشرح <span class="arrow-icon">▼</span></button>
       </div>
       <pre class="code-block">rows_before = len(df)
 
-df = df[df["bath"] <= df["bhk"] + 2]
-
-df = df[df["total_sqft"] / df["bhk"] >= 300]
+df = df[df["model_year"] >= 1995]
+df = df[df["milage"] <= 400000]
 
 Q1 = df["price"].quantile(0.25)
 Q3 = df["price"].quantile(0.75)
@@ -790,20 +790,18 @@ df = df[(df["price"] >= lower) & (df["price"] <= upper)]
 print("Rows before cleaning:", rows_before)
 print("Rows after cleaning :", len(df))
 print("Price limits:", round(lower, 2), "to", round(upper, 2))</pre>
-      <div class="output-box"><span class="output-label">Output:</span>Rows before cleaning: 13200 | Rows after cleaning: 11193 | Price limits: -46.5 to 213.5</div>
+      <div class="output-box"><span class="output-label">Output:</span>Rows before cleaning: 4009 | Rows after cleaning: 3740 | Price limits: -31242.5 to 98737.5</div>
       <div class="explanation-panel">
         <div class="exp-text">
-          دي أهم خطوة في المشروع عشان نمنع الداتا الغلط تبوظ الموديل، وطبقنا فيها نوعين من الفلترة:
+          دي أهم خطوة عشان نمنع السيارات الغريبة تبوظ تدريب الموديل، وطبقنا فيها نوعين من الفلترة:
           <ul>
-            <li><strong>قواعد منطقية (<span class="term">Domain Rules / Noise Removal</span>):</strong>
-              <br>1) مستحيل شقة يكون فيها حمامات أكتر من عدد الغرف بـ 2 (زي شقة 43 غرفة و40 حمام في مساحة صغيرة!).
-              <br>2) مساحة الغرفة الواحدة (<span class="term">total_sqft / bhk</span>) مينفعش تقل عن 300 قدم مربع (غير كده تبقى داتا غير منطقية).</li>
-            <li><strong>قاعدة المدى الربيعي (<span class="term">IQR Method for Outliers</span>):</strong> حسبنا الربع الأول <span class="term">Q1</span> (25%) والربع الثالث <span class="term">Q3</span> (75%) والفرق بينهم <span class="term">IQR = Q3 - Q1</span>. أي عقار سعره أعلى من <span class="term">Q3 + 1.5 * IQR</span> (اللي طلع <strong>213.5</strong>) اعتبرناه قيمة شاذة (<span class="term">Outlier</span> - قصور فاخرة جدًا) وشيلناه عشان ميخربش تقسيم الفئات في الخطوة الجاية. وبكده اتبقى معانا <strong>11,193 صف نظيف</strong>.</li>
+            <li><strong>قواعد منطقية (<span class="term">Domain Rules / Noise Removal</span>):</strong> استبعدنا السيارات الأقدم من موديل 1995 (سيارات كلاسيكية وأنتيكات أسعارها ليها معايير تانية) والسيارات اللي ماشية أكتر من 400 ألف ميل.</li>
+            <li><strong>قاعدة المدى الربيعي (<span class="term">IQR Method for Outliers</span>):</strong> حسبنا الربع الأول <span class="term">Q1</span> (25%) والربع الثالث <span class="term">Q3</span> (75%) والفرق بينهم <span class="term">IQR = Q3 - Q1</span>. أي عربية سعرها أعلى من <span class="term">Q3 + 1.5 * IQR</span> (اللي طلع <strong>$98,737.5</strong> - زي سيارات فيراري ولمبورجيني النادرة) اعتبرناها قيمة شاذة (<span class="term">Outlier</span>) وشيلناها عشان متبوظش تقسيم الفئات في الخطوة الجاية. وبكده اتبقى معانا <strong>3,740 صف نظيف</strong>.</li>
           </ul>
         </div>
         <div class="sec-ref">
-          <span>📚 <strong>لو مش فاهم الجزئية دي أوي ارجع للسيكشن:</strong> Section 7 (Noise & IQR Method - صفحة 2 و 6)</span>
-          <a href="sec7.pdf" target="_blank">فتح Section_7_DM.pdf</a>
+          <span>📚 <strong>لو مش فاهم الجزئية دي أوي ارجع للسيكشن:</strong> Section 7 (Noise & IQR Method)</span>
+          <a href="sec7.pdf" target="_blank">فتح sec7.pdf</a>
         </div>
       </div>
     </div>
@@ -813,28 +811,28 @@ print("Price limits:", round(lower, 2), "to", round(upper, 2))</pre>
       <div class="cell-header" onclick="toggleCell(this)">
         <div class="cell-title-wrap">
           <span class="cell-num">Cell 8</span>
-          <span class="cell-title">3.4 تجميع المواقع وتقسيم السعر إلى 3 فئات (Target Creation)</span>
+          <span class="cell-title">2.4 تجميع الماركات وتقسيم السعر إلى 3 فئات (Target Creation)</span>
         </div>
         <button class="arrow-btn">الشرح <span class="arrow-icon">▼</span></button>
       </div>
-      <pre class="code-block">df["location"] = df["location"].str.strip()
-top_locations = df["location"].value_counts().head(10).index
-df["location"] = df["location"].apply(lambda x: x if x in top_locations else "other")
+      <pre class="code-block">df["brand"] = df["brand"].str.strip()
+top_brands = df["brand"].value_counts().head(10).index
+df["brand"] = df["brand"].apply(lambda x: x if x in top_brands else "other")
 
 df["price_category"] = pd.qcut(df["price"], q=3, labels=["Low", "Medium", "High"])
 print(df["price_category"].value_counts())</pre>
-      <div class="output-box"><span class="output-label">Output:</span>Low: ~3731 | Medium: ~3731 | High: ~3731 (متوازنة تمامًا)</div>
+      <div class="output-box"><span class="output-label">Output:</span>Low: 1252 | High: 1247 | Medium: 1241 (فئات متوازنة)</div>
       <div class="explanation-panel">
         <div class="exp-text">
-          هنا بنجهز عمود الموقع وبنصنع العمود الهدف (<span class="term">Target Variable</span>):
+          هنا بنجهز عمود الماركة وبنصنع العمود الهدف (<span class="term">Target Variable</span>):
           <ul>
-            <li><strong>تقليل أبعاد الموقع (<span class="term">Dimensionality Reduction</span>):</strong> الداتا فيها أكتر من 1,200 منطقة مختلفة! لو حولناهم كلهم لأعمدة الداتا هتبقى ضخمة جدًا (<span class="term">High Cardinality</span>). فمسحنا المسافات الزيادة بـ <span class="term">.strip()</span>، وخدنا <strong>أشهر 10 مناطق</strong> بس (<span class="term">value_counts().head(10)</span>)، وأي منطقة تانية سميناها <span class="term">"other"</span>.</li>
-            <li><strong>صناعة الـ Target (<span class="term">Quantile Binning - pd.qcut</span>):</strong> قسمنا عمود السعر <span class="term">price</span> لـ 3 مجموعات متساوية في العدد (<span class="term">q=3</span>): <span class="term">Low</span>، <span class="term">Medium</span>، <span class="term">High</span>. ميزة <span class="term">qcut</span> إنها بتضمن إن الفئات التلاتة متوازنة (<span class="term">Balanced Classes</span>) فالموديل ميتحيزش لفئة على حساب التانية.</li>
+            <li><strong>تقليل أبعاد الماركة (<span class="term">Dimensionality Reduction</span>):</strong> الداتا فيها 57 ماركة مختلفة! لو حولناهم كلهم لأعمدة الداتا هتكبر عالفاضي. فمسحنا المسافات الزيادة بـ <span class="term">.strip()</span>، وخدنا <strong>أشهر 10 ماركات</strong> بس (<span class="term">value_counts().head(10)</span>)، وأي ماركة تانية سميناها <span class="term">"other"</span>.</li>
+            <li><strong>صناعة الـ Target (<span class="term">Quantile Binning - pd.qcut</span>):</strong> قسمنا عمود السعر <span class="term">price</span> لـ 3 مجموعات متساوية في العدد تقريبًا (<span class="term">q=3</span>): <span class="term">Low</span>، <span class="term">Medium</span>، <span class="term">High</span>. ميزة <span class="term">qcut</span> إنها بتضمن إن الفئات التلاتة متوازنة (<span class="term">Balanced Classes</span>) فالموديل ميتحيزش لفئة على حساب التانية.</li>
           </ul>
         </div>
         <div class="sec-ref">
-          <span>📚 <strong>لو مش فاهم الجزئية دي أوي ارجع للسيكشن:</strong> Section 7 (مفهوم Binning - صفحة 3)</span>
-          <a href="sec7.pdf" target="_blank">فتح Section_7_DM.pdf</a>
+          <span>📚 <strong>لو مش فاهم الجزئية دي أوي ارجع للسيكشن:</strong> Section 7 (مفهوم Binning)</span>
+          <a href="sec7.pdf" target="_blank">فتح sec7.pdf</a>
         </div>
       </div>
     </div>
@@ -848,26 +846,32 @@ print(df["price_category"].value_counts())</pre>
         </div>
         <button class="arrow-btn">الشرح <span class="arrow-icon">▼</span></button>
       </div>
-      <pre class="code-block">X = df[["total_sqft", "bath", "balcony", "bhk"]]
-X = pd.concat([X, pd.get_dummies(df["location"], prefix="loc")], axis=1)
+      <pre class="code-block">X = df[["model_year", "milage", "engine_L"]]
+X = pd.concat([
+    X,
+    pd.get_dummies(df["brand"], prefix="brand"),
+    pd.get_dummies(df["fuel_type"], prefix="fuel"),
+    pd.get_dummies(df["transmission"], prefix="trans"),
+    pd.get_dummies(df["accident"], prefix="acc")
+], axis=1)
 
 y = df["price_category"]
 
 print("Number of features:", X.shape[1])
-X[["total_sqft", "bath", "balcony", "bhk"]].head()</pre>
-      <div class="output-box"><span class="output-label">Output:</span>Number of features: 15 (4 أعمدة رقمية + 11 عمود للمناطق)</div>
+X[["model_year", "milage", "engine_L"]].head()</pre>
+      <div class="output-box"><span class="output-label">Output:</span>Number of features: 25 (3 أعمدة رقمية + 22 عمود One-Hot Encoding)</div>
       <div class="explanation-panel">
         <div class="exp-text">
           فصلنا الداتا لمدخلات ومخرجات:
           <ul>
-            <li><span class="term">X (Features)</span>: المواصفات اللي الموديل هيبص عليها عشان يتوقع (المساحة، الحمامات، البلكونات، الغرف، والموقع).</li>
-            <li><span class="term">pd.get_dummies()</span>: دي تقنية اسمها <span class="term">One-Hot Encoding</span>؛ بتحول أسماء المناطق الـ 11 (أشهر 10 مناطق + <span class="term">other</span>) لـ 11 عمود قيمتهم 0 أو 1 (أو True/False) عشان الموديل الرياضي يقدر يتعامل مع أسماء المناطق.</li>
+            <li><span class="term">X (Features)</span>: المواصفات اللي الموديل هيبص عليها عشان يتوقع (سنة الصنع، المسافة المقطوعة، سعة المحرك، الماركة، نوع الوقود، الفتيس، وتاريخ الحوادث).</li>
+            <li><span class="term">pd.get_dummies()</span>: دي تقنية اسمها <span class="term">One-Hot Encoding</span>؛ بتحول الأعمدة النصية (<span class="term">brand, fuel_type, transmission, accident</span>) لأعمدة أصفار ووحايد (أو True/False) عشان الموديل الرياضي يقدر يتعامل معاها، فبقى إجمالي الأعمدة المدخلة <strong>25 Feature</strong>.</li>
             <li><span class="term">y (Target)</span>: الإجابة الصحيحة اللي الموديل هيتعلم يتوقعها (<span class="term">price_category</span>).</li>
           </ul>
         </div>
         <div class="sec-ref">
           <span>📚 <strong>لو مش فاهم الجزئية دي أوي ارجع للسيكشن:</strong> Section 5 (التعامل مع الأعمدة في DataFrame)</span>
-          <a href="sec5.pdf" target="_blank">فتح sec 5 Data mining.pdf</a>
+          <a href="sec5.pdf" target="_blank">فتح sec5.pdf</a>
         </div>
       </div>
     </div>
@@ -889,8 +893,8 @@ X[["total_sqft", "bath", "balcony", "bhk"]].head()</pre>
 sns.boxplot(x="price_category", y="price", data=df, ax=ax[0])
 ax[0].set_title("Boxplot: Price by Category")
 
-sns.scatterplot(x="total_sqft", y="price", hue="price_category", data=df, ax=ax[1], alpha=0.6)
-ax[1].set_title("Scatter: Area vs Price")
+sns.scatterplot(x="milage", y="price", hue="price_category", data=df, ax=ax[1], alpha=0.6)
+ax[1].set_title("Scatter: Milage vs Price")
 
 plt.tight_layout()
 plt.show()</pre>
@@ -899,12 +903,12 @@ plt.show()</pre>
           عملنا رسمتين جنب بعض (<span class="term">Subplots 1x2</span>) عشان نتأكد بعينينا إن التنظيف وتقسيم الفئات شغالين صح:
           <ul>
             <li><strong>الشمال (<span class="term">Boxplot</span>):</strong> بيورينا توزيع الأسعار جوا كل فئة (<span class="term">Low, Medium, High</span>) وبيأكد إن مفيش تداخل في حدود الأسعار بينهم.</li>
-            <li><strong>اليمين (<span class="term">Scatter Plot</span>):</strong> بيوضح العلاقة بين المساحة (<span class="term">total_sqft</span>) والسعر (<span class="term">price</span>) متلوّنة حسب الفئة (<span class="term">hue</span>)، وبيثبت إن كل ما المساحة تزيد السعر بيزيد. (تفاصيل قراءة الرسومات في القسم 3 تحت).</li>
+            <li><strong>اليمين (<span class="term">Scatter Plot</span>):</strong> بيوضح العلاقة بين المسافة المقطوعة (<span class="term">milage</span>) والسعر (<span class="term">price</span>) متلوّنة حسب الفئة (<span class="term">hue</span>)، وبيثبت العلاقة العكسية: كل ما العربية تمشي أكتر سعرها بيقل. (تفاصيل قراءة الرسومات في القسم 3 تحت).</li>
           </ul>
         </div>
         <div class="sec-ref">
-          <span>📚 <strong>لو مش فاهم الجزئية دي أوي ارجع للسيكشن:</strong> Section 5 (Scatter plot - صفحة 23) & Section 7 (Boxplot - صفحة 6)</span>
-          <a href="sec7.pdf" target="_blank">فتح Section_7_DM.pdf</a>
+          <span>📚 <strong>لو مش فاهم الجزئية دي أوي ارجع للسيكشن:</strong> Section 5 (Scatter plot) & Section 7 (Boxplot)</span>
+          <a href="sec7.pdf" target="_blank">فتح sec7.pdf</a>
         </div>
       </div>
     </div>
@@ -919,17 +923,17 @@ plt.show()</pre>
         <button class="arrow-btn">الشرح <span class="arrow-icon">▼</span></button>
       </div>
       <pre class="code-block">plt.figure(figsize=(6, 5))
-sns.heatmap(df[["total_sqft", "bath", "balcony", "bhk", "price"]].corr(),
+sns.heatmap(df[["model_year", "milage", "engine_L", "price"]].corr(),
             annot=True, cmap="coolwarm", fmt=".2f")
 plt.title("Correlation Heatmap")
 plt.show()</pre>
       <div class="explanation-panel">
         <div class="exp-text">
-          دالة <span class="term">.corr()</span> بتحسب معامل الارتباط (<span class="term">Pearson Correlation</span>) بين كل عمودين رقميين (رقم بين -1 و +1). و<span class="term">sns.heatmap</span> بترسمه بالألوان مع كتابة الأرقام جوا المربعات (<span class="term">annot=True</span>). كل ما الرقم يقرب من <strong>1.00</strong> (لون أحمر غامق) ده معناه علاقة طردية قوية جدًا.
+          دالة <span class="term">.corr()</span> بتحسب معامل الارتباط (<span class="term">Pearson Correlation</span>) بين كل عمودين رقميين (رقم بين -1 و +1). و<span class="term">sns.heatmap</span> بترسمه بالألوان مع كتابة الأرقام جوا المربعات (<span class="term">annot=True</span>). اللون الأحمر معناه علاقة طردية قوية، واللون الأزرق معناه علاقة عكسية قوية.
         </div>
         <div class="sec-ref">
           <span>📚 <strong>لو مش فاهم الجزئية دي أوي ارجع للسيكشن:</strong> Section 5 (أساسيات الرسم بـ Matplotlib)</span>
-          <a href="sec5.pdf" target="_blank">فتح sec 5 Data mining.pdf</a>
+          <a href="sec5.pdf" target="_blank">فتح sec5.pdf</a>
         </div>
       </div>
     </div>
@@ -959,19 +963,19 @@ model = RandomForestClassifier(n_estimators=100, random_state=42)
 model.fit(X_train, y_train)
 
 print("Model trained")</pre>
-      <div class="output-box"><span class="output-label">Output:</span>Training rows: 8954 | Testing rows: 2239 | Model trained</div>
+      <div class="output-box"><span class="output-label">Output:</span>Training rows: 2992 | Testing rows: 748 | Model trained</div>
       <div class="explanation-panel">
         <div class="exp-text">
           هنا مرحلة التعلم الآلي (<span class="term">Machine Learning</span>) الفعلية:
           <ul>
-            <li><strong>تقسيم البيانات (<span class="term">train_test_split</span>):</strong> قسمنا الداتا لـ <strong>80% تدريب</strong> (8,954 صف يتعلم منهم الموديل) و<strong>20% اختبار</strong> (2,239 صف نخبيهم عن الموديل عشان نمتحنه فيهم بعدين).</li>
+            <li><strong>تقسيم البيانات (<span class="term">train_test_split</span>):</strong> قسمنا الداتا لـ <strong>80% تدريب</strong> (2,992 سيارة يتعلم منهم الموديل) و<strong>20% اختبار</strong> (748 سيارة نخبيهم عن الموديل عشان نمتحنه فيهم بعدين).</li>
             <li><strong>أهمية <span class="term">stratify=y</span>:</strong> بتضمن إن نسبة الـ Low والـ Medium والـ High في التدريب هي بالظبط نفس نسبتهم في الاختبار (تلت وتلت وتلت).</li>
             <li><strong>أهمية <span class="term">random_state=42</span>:</strong> بتثبّت العشوائية عشان كل ما نشغل الكود يطلع لنا نفس التقسيمة ونفس النتائج بالظبط.</li>
             <li><strong>الموديل (<span class="term">RandomForestClassifier</span>):</strong> خوارزمية من نوع <span class="term">Ensemble Learning</span> بتبني <strong>100 شجرة قرار</strong> (<span class="term">n_estimators=100</span>)، وكل شجرة بتصوّت لفئة السعر، والموديل بياخد رأي الأغلبية. دالة <span class="term">.fit()</span> هي اللي بتبدأ عملية التدريب.</li>
           </ul>
         </div>
         <div class="sec-ref">
-          <span>📚 <strong>مرجع الجزء ده:</strong> متشرح في ملف المشروع نفسه (Section 5: Train the Model)</span>
+          <span>📚 <strong>مرجع الجزء ده:</strong> متشرح في ملف المشروع الأصلي (Section 5: Train the Model)</span>
           <a href="project.pdf" target="_blank">فتح ملف المشروع PDF</a>
         </div>
       </div>
@@ -1001,21 +1005,21 @@ print("Testing accuracy :", round(test_acc * 100, 2), "%")
 print()
 
 print(classification_report(y_test, y_pred))</pre>
-      <div class="output-box"><span class="output-label">Output:</span>Training accuracy: 85.77% | Testing accuracy: 68.29%<br>F1-score -> High: 0.76 | Low: 0.72 | Medium: 0.56</div>
+      <div class="output-box"><span class="output-label">Output:</span>Training accuracy: 99.97% | Testing accuracy: 77.81%<br>F1-score -> Low: 0.85 | High: 0.82 | Medium: 0.66</div>
       <div class="explanation-panel">
         <div class="exp-text">
           بعد ما الموديل اتدرب، بنمتحنه على بيانات الاختبار <span class="term">X_test</span> اللي عمره ما شافها قبل كده باستخدام <span class="term">model.predict()</span>:
           <ul>
-            <li><strong>Training Accuracy (85.77%):</strong> دقة الموديل على الداتا اللي ذاكرها.</li>
-            <li><strong>Testing Accuracy (68.29%):</strong> دقته الحقيقية على داتا جديدة (فرق الـ 17% ده طبيعي في Random Forest وبيسمى <span class="term">Slight Overfitting</span>).</li>
+            <li><strong>Training Accuracy (99.97%):</strong> دقة الموديل على الداتا اللي ذاكرها.</li>
+            <li><strong>Testing Accuracy (77.81%):</strong> دقته الحقيقية على داتا جديدة (نتيجة ممتازة جدًا لمشكلة من 3 فئات).</li>
             <li><strong>Classification Report:</strong> بيدينا 3 مقاييس لكل فئة:
-              <br>• <span class="term">Precision</span>: لما الموديل يقول إن الشقة دي High، كام في المية من كلامه صح؟
-              <br>• <span class="term">Recall</span>: من كل الشقق الـ High الحقيقية، الموديل قدر يصطاد كام في المية منهم؟
-              <br>• <span class="term">F1-Score</span>: المتوسط المتوازن بين الاتنين (أعلى أداء كان في High بـ 0.76 ثم Low بـ 0.72).</li>
+              <br>• <span class="term">Precision</span>: لما الموديل يقول إن العربية دي Low، كام في المية من كلامه صح؟ (81% في Low و 83% في High).
+              <br>• <span class="term">Recall</span>: من كل السيارات الـ Low الحقيقية، الموديل قدر يصطاد كام في المية منهم؟ (88% في Low و 82% في High).
+              <br>• <span class="term">F1-Score</span>: المتوسط المتوازن بين الاتنين (أعلى أداء كان في Low بـ 0.85 ثم High بـ 0.82).</li>
           </ul>
         </div>
         <div class="sec-ref">
-          <span>📚 <strong>مرجع الجزء ده:</strong> ملف المشروع (Section 6: Test the Model and Measure Accuracy)</span>
+          <span>📚 <strong>مرجع الجزء ده:</strong> ملف المشروع الأصلي (Section 6: Test the Model and Measure Accuracy)</span>
           <a href="project.pdf" target="_blank">فتح ملف المشروع PDF</a>
         </div>
       </div>
@@ -1045,7 +1049,7 @@ plt.show()</pre>
           مصفوفة <span class="term">Confusion Matrix</span> (3×3) بتكشف لنا الموديل بيغلط فين بالظبط: الصفوف هي الحقيقة (<span class="term">Real</span>) والأعمدة هي توقع الموديل (<span class="term">Predicted</span>). القطر الرئيسي (<span class="term">Diagonal</span>) هو التوقعات الصح، وأي رقم برا القطر هو خطأ.
         </div>
         <div class="sec-ref">
-          <span>📚 <strong>مرجع الجزء ده:</strong> ملف المشروع (Section 6 - صفحة 7)</span>
+          <span>📚 <strong>مرجع الجزء ده:</strong> ملف المشروع الأصلي (Section 6)</span>
           <a href="project.pdf" target="_blank">فتح ملف المشروع PDF</a>
         </div>
       </div>
@@ -1068,10 +1072,10 @@ plt.xlabel("Importance")
 plt.show()</pre>
       <div class="explanation-panel">
         <div class="exp-text">
-          ميزة جامدة في <span class="term">Random Forest</span> إننا نقدر نسأله: "إيه أكتر عمود اعتمدت عليه عشان تحدد سعر الشقة؟" عن طريق خاصية <span class="term">feature_importances_</span>. رتبناهم تصاعديًا وخدنا أعلى 8 أعمدة (<span class="term">.tail(8)</span>) ورسمناهم كأعمدة أفقية (<span class="term">barh</span>).
+          ميزة جامدة في <span class="term">Random Forest</span> إننا نقدر نسأله: "إيه أكتر عمود اعتمدت عليه عشان تحدد فئة سعر العربية؟" عن طريق خاصية <span class="term">feature_importances_</span>. رتبناهم تصاعديًا وخدنا أعلى 8 أعمدة (<span class="term">.tail(8)</span>) ورسمناهم كأعمدة أفقية (<span class="term">barh</span>).
         </div>
         <div class="sec-ref">
-          <span>📚 <strong>مرجع الجزء ده:</strong> Section 5 (Bar plot) & ملف المشروع (صفحة 7 و 8)</span>
+          <span>📚 <strong>مرجع الجزء ده:</strong> Section 5 (Bar plot) & ملف المشروع الأصلي</span>
           <a href="project.pdf" target="_blank">فتح ملف المشروع PDF</a>
         </div>
       </div>
@@ -1089,28 +1093,30 @@ plt.show()</pre>
       <div class="chart-grid-2">
         <div class="chart-box">
           <strong>أولاً: Boxplot (Price by Category)</strong>
-          يوضح إن تقسيم الأسعار بـ <span class="term">qcut</span> نجح في فصل الفئات بوضوح: فئة <span class="term">Low</span> أسعارها محصورة تقريبًا تحت 52، وفئة <span class="term">Medium</span> بين 52 و 81، وفئة <span class="term">High</span> فوق 81 لحد 213.5 (سقف الـ IQR). مفيش أي تداخل في الأسعار بين المجموعات.
+          يوضح إن تقسيم الأسعار بـ <span class="term">qcut</span> نجح في فصل الفئات بوضوح: فئة <span class="term">Low</span> أسعارها محصورة تقريبًا تحت $22,000، وفئة <span class="term">Medium</span> بين $22,000 و $40,000، وفئة <span class="term">High</span> فوق $40,000 لحد $98,737 (سقف الـ IQR). مفيش أي تداخل في الأسعار بين المجموعات.
         </div>
         <div class="chart-box">
-          <strong>ثانيًا: Scatter Plot (Area vs Price)</strong>
-          يوضح العلاقة الطردية (<span class="term">Positive Relationship</span>) بين المساحة (<span class="term">total_sqft</span>) والسعر: كل ما المساحة بتكبر (بنتحرك يمين)، النقط بتطلع لفوق وبتتحول من الأزرق (<span class="term">Low</span>) للبرتقالي (<span class="term">Medium</span>) للأخضر (<span class="term">High</span>).
+          <strong>ثانيًا: Scatter Plot (Milage vs Price)</strong>
+          يوضح العلاقة العكسية (<span class="term">Negative Relationship</span>) بين المسافة المقطوعة (<span class="term">milage</span>) والسعر (<span class="term">price</span>): كل ما العربية تمشي مسافة أكبر (بنتحرك يمين)، النقط بتنزل لتحت وبتتحول من الأخضر (<span class="term">High</span>) للبرتقالي (<span class="term">Medium</span>) للأزرق (<span class="term">Low</span>).
         </div>
       </div>
     </div>
 
     <div class="chart-card">
       <h3>🔥 2. خريطة الارتباط Correlation Heatmap (الخلية 11)</h3>
-      <p>الأرقام الحقيقية اللي طلعت معانا بتكشف 3 حاجات مهمة جدًا:</p>
+      <p>الأرقام الحقيقية اللي طلعت معانا بتكشف 3 حقائق منطقية جدًا في سوق السيارات:</p>
       <ul style="padding-right: 22px; margin-top: 8px;">
-        <li><strong>أقوى ارتباط في الجدول كله (0.85):</strong> بين عدد الغرف (<span class="term">bhk</span>) وعدد الحمامات (<span class="term">bath</span>)، وده منطقي جدًا لأن الشقة اللي فيها غرف أكتر بيكون فيها حمامات أكتر.</li>
-        <li><strong>ارتباط السعر (<span class="term">price</span>) بالمتغيرات:</strong> أعلى ارتباط خطي مع السعر كان لـ <span class="term">bath</span> (<strong>0.62</strong>) ثم <span class="term">bhk</span> (<strong>0.57</strong>) ثم <span class="term">total_sqft</span> (<strong>0.42</strong>).</li>
-        <li><strong>أضعف ارتباط (0.18):</strong> عمود البلكونات (<span class="term">balcony</span>) تأثيره ضعيف جدًا على السعر مقارنة بالمساحة والحمامات.</li>
+        <li><strong>أقوى ارتباط عكسي (-0.66):</strong> بين المسافة المقطوعة (<span class="term">milage</span>) وسنة الصنع (<span class="term">model_year</span>)، وده بديهي لأن السيارات الأقدم بتكون مشيت مسافات أطول.</li>
+        <li><strong>ارتباط السعر (<span class="term">price</span>) بالمتغيرات:</strong>
+          <br>• ارتباط عكسي قوي مع <span class="term">milage</span> (<strong>-0.59</strong>): كل ما العداد يزيد، السعر ينزل.
+          <br>• ارتباط طردي قوي مع <span class="term">model_year</span> (<strong>+0.57</strong>): كل ما الموديل يكون أحدث، السعر يزيد.
+          <br>• ارتباط طردي متوسط مع <span class="term">engine_L</span> (<strong>+0.34</strong>): المحركات الأكبر سعة سعرها أغلى.</li>
       </ul>
     </div>
 
     <div class="chart-card">
       <h3>🎯 3. مصفوفة الارتباك Confusion Matrix (الخلية 14)</h3>
-      <p>إحنا اختبرنا الموديل على <strong>2,239 عقار</strong>. ده توزيع إجابات الموديل في الجدول:</p>
+      <p>إحنا اختبرنا الموديل على <strong>748 سيارة</strong>. ده توزيع إجابات الموديل في الجدول:</p>
       <table class="cm-table">
         <tr>
           <th>الحقيقة \ التوقع</th>
@@ -1119,30 +1125,34 @@ plt.show()</pre>
           <th>Predicted: High</th>
         </tr>
         <tr>
-          <th>Real: Low (746)</th>
-          <td class="cm-diag">557 (صح)</td>
-          <td class="cm-err">164 (غلط)</td>
-          <td class="cm-err">25 (غلط)</td>
+          <th>Real: Low (250)</th>
+          <td class="cm-diag">221 (صح)</td>
+          <td class="cm-err">29 (غلط)</td>
+          <td class="cm-err">0 (غلط)</td>
         </tr>
         <tr>
-          <th>Real: Medium (747)</th>
-          <td class="cm-err">201 (غلط)</td>
-          <td class="cm-diag">419 (صح)</td>
-          <td class="cm-err">127 (غلط)</td>
+          <th>Real: Medium (248)</th>
+          <td class="cm-err">49 (غلط)</td>
+          <td class="cm-diag">157 (صح)</td>
+          <td class="cm-err">42 (غلط)</td>
         </tr>
         <tr>
-          <th>Real: High (746)</th>
-          <td class="cm-err">37 (غلط)</td>
-          <td class="cm-err">156 (غلط)</td>
-          <td class="cm-diag">553 (صح)</td>
+          <th>Real: High (250)</th>
+          <td class="cm-err">3 (غلط)</td>
+          <td class="cm-err">43 (غلط)</td>
+          <td class="cm-diag">204 (صح)</td>
         </tr>
       </table>
-      <p><strong>القراءة الذكية للمصفوفة:</strong> الموديل نادرًا ما يغلط غلطة كبيرة (مثلاً شقة <span class="term">High</span> يتوقعها <span class="term">Low</span> حصلت 37 مرة بس من 746!). معظم الأخطاء بتحصل في الفئات <strong>المتجاورة</strong> (خصوصًا فئة <span class="term">Medium</span> اللي اتلخبطت مع <span class="term">Low</span> 201 مرة ومع <span class="term">High</span> 127 مرة) لأن الشقق اللي على حدود الفئات مواصفاتها قريبة جدًا من بعض.</p>
+      <p><strong>القراءة الذكية للمصفوفة:</strong> الموديل مبيغلطش غلطات فادحة تقريبًا! شوف الصف الأول: من أصل 250 عربية <span class="term">Low</span>، ولا عربية واحدة (<span class="term">0</span>) اتصنفت بالخطأ إنها <span class="term">High</span>! وفي الصف التالت: 3 سيارات بس من 250 اتلخبطوا بين <span class="term">High</span> و<span class="term">Low</span>. كل الأخطاء البسيطة بتحصل في الفئة اللي في النص (<span class="term">Medium</span>) لأن السيارات اللي على حدود الفئات مواصفاتها قريبة جدًا من بعض.</p>
     </div>
 
     <div class="chart-card">
       <h3>🏆 4. رسمة Top Features (الخلية 15)</h3>
-      <p>الرسمة بتثبت إن عمود <strong>المساحة (<span class="term">total_sqft</span>)</strong> هو أهم عامل في قرار الموديل بنسبة تقارب <strong>70%</strong> لوحده! يليه عدد الحمامات (<span class="term">bath</span> بحوالي 12%) ثم عدد الغرف (<span class="term">bhk</span> بحوالي 10%)، بينما تأثير أسماء المناطق منفردة صغير جدًا.</p>
+      <p>الرسمة بتثبت إن 3 عوامل أساسية بتتحكم في <strong>أكتر من 82%</strong> من قرار الموديل لتسعير العربية:
+      <br>1. <strong>المسافة المقطوعة (<span class="term">milage</span>):</strong> ~37% من الأهمية.
+      <br>2. <strong>سنة الصنع (<span class="term">model_year</span>):</strong> ~28% من الأهمية.
+      <br>3. <strong>سعة المحرك (<span class="term">engine_L</span>):</strong> ~18% من الأهمية.
+      <br>ويليهم الماركة (زي Porsche) وتاريخ الحوادث (<span class="term">accident</span>).</p>
     </div>
   </section>
 
@@ -1157,57 +1167,57 @@ plt.show()</pre>
         <span class="arrow-icon">▼</span>
       </div>
       <div class="qa-answer">
-        لأن أسعار العقارات بتتأثر بعوامل كتير مش موجودة في الداتا (زي التشطيب، الدور، الفيو، حالة السوق). فتصنيف العقار لفئة سعرية (<span class="term">Low / Medium / High</span>) بيدي نتيجة عملية أكتر وأدق للمستخدم، وبيخلينا نطبق خوارزميات التصنيف زي <span class="term">Random Forest Classifier</span>.
+        لأن أسعار السيارات المستعملة بتتأثر بعوامل مش موجودة في الداتا (زي حالة الصاج، الفبريكا، مكان البيع، التفاوض). فتصنيف العربية لفئة سعرية (<span class="term">Low / Medium / High</span>) بيدي نتيجة عملية وأدق بكتير (وصلت لـ 77.81%)، وبيخلينا نطبق خوارزميات التصنيف زي <span class="term">Random Forest Classifier</span>.
       </div>
     </div>
 
     <div class="qa-item">
       <div class="qa-question" onclick="toggleQA(this)">
-        <span>س2: ليه مسحتوا عمود society وعوضتوا balcony بالـ Median مش بالـ Mean؟</span>
+        <span>س2: ليه عوضتوا النواقص في fuel_type و accident بالـ Mode مش بالـ Mean أو Median؟</span>
         <span class="arrow-icon">▼</span>
       </div>
       <div class="qa-answer">
-        عمود <span class="term">society</span> كان فيه 5,502 قيمة ناقصة (أكتر من 40% من الداتا)، فتعويضه كان هيدخل بيانات وهمية كتير. أما <span class="term">balcony</span> فالنواقص فيه قليلة (609)، واستخدمنا <span class="term">Median</span> بدل <span class="term">Mean</span> عشان عدد البلكونات رقم صحيح والوسيط مش بيتأثر بالقيم الشاذة (<span class="term">Outliers</span>).
+        لأن <span class="term">fuel_type</span> و <span class="term">accident</span> أعمدة نصية فئوية (<span class="term">Categorical Data</span>) مش أرقام، فمينفعش نحسب لها متوسط أو وسيط. والطريقة العلمية لتعويض البيانات الفئوية هي الـ <span class="term">Mode Imputation</span> (القيمة الأكثر تكرارًا). أما سعة المحرك <span class="term">engine_L</span> فبعد ما حولناها لرقم عوضنا نواقصها بالـ <span class="term">Median</span>.
       </div>
     </div>
 
     <div class="qa-item">
       <div class="qa-question" onclick="toggleQA(this)">
-        <span>س3: إزاي اتعاملتوا مع القيم الشاذة والضوضاء (Noise & Outliers) في الداتا؟</span>
+        <span>س3: ليه مسحتوا عمود clean_title و model؟</span>
         <span class="arrow-icon">▼</span>
       </div>
       <div class="qa-answer">
-        على مرحلتين: أولاً قواعد منطقية (<span class="term">Domain Rules</span>) شيلنا بيها الشقق اللي حماماتها أكتر من غرفها بـ 2، والشقق اللي مساحة الغرفة فيها أقل من 300 قدم مربع. ثانيًا طبقنا قاعدة <span class="term">IQR</span> على السعر وشيلنا أي سعر أعلى من <span class="term">Q3 + 1.5 * IQR</span> (213.5) قبل ما نقسم الفئات.
+        عمود <span class="term">clean_title</span> كان فيه 596 قيمة ناقصة وكل القيم المليانة فيه قيمة واحدة بس هي <span class="term">"Yes"</span>، فمفيهوش أي معلومة تميّز عربية عن التانية (<span class="term">Zero Variance</span>). أما عمود <span class="term">model</span> ففيه 1,898 موديل مختلف، فلو عملناله <span class="term">One-Hot Encoding</span> كان هينتج 1,898 عمود ويعمل <span class="term">Curse of Dimensionality</span>.
       </div>
     </div>
 
     <div class="qa-item">
       <div class="qa-question" onclick="toggleQA(this)">
-        <span>س4: ليه قسمتم السعر بـ pd.qcut مش pd.cut؟</span>
+        <span>س4: إزاي اتعاملتوا مع القيم الشاذة والضوضاء (Noise & Outliers) في الداتا؟</span>
         <span class="arrow-icon">▼</span>
       </div>
       <div class="qa-answer">
-        لأن <span class="term">pd.cut</span> بتقسم المسافة السعرية بالتساوي فكانت هتخلي معظم الشقق في فئة <span class="term">Low</span> وعدد قليل جدًا في <span class="term">High</span> (عدم توازن <span class="term">Imbalanced Data</span>). أما <span class="term">pd.qcut</span> بتقسم بناءً على الـ <span class="term">Quantiles</span> فبتضمن إن التلت فئات فيهم نفس عدد الصفوف بالظبط.
+        على مرحلتين: أولاً قواعد منطقية (<span class="term">Domain Rules</span>) استبعدنا بيها السيارات الكلاسيكية الأقدم من 1995 والعدادات فوق 400 ألف ميل. ثانيًا طبقنا قاعدة <span class="term">IQR</span> على السعر وشيلنا أي سعر أعلى من <span class="term">Q3 + 1.5 * IQR</span> ($98,737.5) قبل تقسيم الفئات عشان السيارات الفارهة النادرة متبوظش توزيع الفئات.
       </div>
     </div>
 
     <div class="qa-item">
       <div class="qa-question" onclick="toggleQA(this)">
-        <span>س5: دقة التدريب 85.77% ودقة الاختبار 68.29%.. ده معناه إيه؟ وليه فئة Medium دقتها أقل؟</span>
+        <span>س5: دقة التدريب 99.97% ودقة الاختبار 77.81%.. ده معناه إيه؟</span>
         <span class="arrow-icon">▼</span>
       </div>
       <div class="qa-answer">
-        الفرق بين التدريب والاختبار معناه وجود <span class="term">Slight Overfitting</span> طبيعي في أشجار القرار، لكن دقة 68.3% على 3 فئات متوازنة تعتبر كويسة جدًا مقارنة بالتخمين العشوائي (33.3%). وفئة <span class="term">Medium</span> دقتها أقل (F1 = 0.56) لأنها محشورة بين فئتين (<span class="term">Low</span> و<span class="term">High</span>) فالشقق اللي على الحدود بتتشابه في المساحة وعدد الغرف.
+        معناه إن الموديل حفظ تفاصيل داتا التدريب بدرجة عالية (<span class="term">Overfitting</span> جزئي طبيعي في <span class="term">Random Forest</span> لما الشجر يتعمق للآخر)، لكن الأهم إن دقته على داتا الاختبار الجديدة اللي مشافهاش قبل كده وصلت لـ <strong>77.81%</strong> على 3 فئات متوازنة (مقارنة بـ 33.3% للتخمين العشوائي)، وده أداء قوي جدًا.
       </div>
     </div>
 
     <div class="qa-item">
       <div class="qa-question" onclick="toggleQA(this)">
-        <span>س6: ليه استخدمتوا stratify=y في دالة train_test_split؟</span>
+        <span>س6: ليه استخدمتوا pd.qcut لتقسيم السعر و stratify=y في التقسيم؟</span>
         <span class="arrow-icon">▼</span>
       </div>
       <div class="qa-answer">
-        عشان نضمن إن توزيع الفئات التلاتة (<span class="term">Low, Medium, High</span>) يفضل متساوي في مجموعة التدريب (80%) ومجموعة الاختبار (20%)، وميحصلش إن مجموعة تاخد نسبة أكبر من فئة معينة بالصدفة.
+        استخدمنا <span class="term">pd.qcut</span> بدل <span class="term">pd.cut</span> عشان نقسم السيارات لـ 3 فئات متساوية في العدد (<span class="term">Balanced Classes</span>: حوالي 1,247 عربية في كل فئة). واستخدمنا <span class="term">stratify=y</span> في <span class="term">train_test_split</span> عشان نضمن إن نفس التوازن ده يفضل موجود في التدريب (80%) والاختبار (20%).
       </div>
     </div>
 
